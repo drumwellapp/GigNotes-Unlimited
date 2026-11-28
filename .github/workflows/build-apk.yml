@@ -25,14 +25,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate Android app icons and splash screen
-        run: npx @capacitor/assets generate || true
-
       - name: Add Android platform
         run: npx cap add android || true
 
+      - name: Generate Android app icons and splash screen
+        run: npx @capacitor/assets generate --android
+
       - name: Sync web app to Android
-        run: npx cap sync
+        run: npx cap sync android
 
       - name: Build debug APK
         run: |
